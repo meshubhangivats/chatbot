@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 725" width="1090" height="725" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Data flow through the chatbot, with six points where an attacker can interfere</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<style>
+.srv{fill:#f1f5f9;stroke:#64748b;stroke-width:2;stroke-dasharray:8 5}
+.b{fill:#dbeafe;stroke:#1d4ed8;stroke-width:2}.u{fill:#fff;stroke:#334155;stroke-width:2}.g{fill:#fef3c7;stroke:#b45309;stroke-width:2}
+.a{fill:none;stroke:#334155;stroke-width:2}.m{fill:#c0392b;stroke:#fff;stroke-width:2}
+.t{font-size:17px;font-weight:bold;fill:#0f172a;text-anchor:middle}.s{font-size:14px;fill:#334155;text-anchor:middle}
+.l{font-size:15px;fill:#0f172a}.h{font-size:17px;font-weight:bold;fill:#0f172a}.n{font-size:14px;font-weight:bold;fill:#fff;text-anchor:middle}
+</style>
+<rect width="1090" height="725" fill="#fff"/>
+<rect class="srv" x="340" y="40" width="730" height="390" rx="12"/><text class="h" x="360" y="68">Our server</text>
+<rect class="u" x="20" y="100" width="160" height="80" rx="8"/>
+<text class="t" x="100" y="136">User</text>
+<text class="s" x="100" y="158">or an attacker</text>
+<rect class="u" x="20" y="310" width="160" height="80" rx="8"/>
+<text class="t" x="100" y="346">Answer</text>
+<text class="s" x="100" y="368">in the browser</text>
+<rect class="b" x="380" y="100" width="160" height="80" rx="8"/>
+<text class="t" x="460" y="128">App</text>
+<text class="s" x="460" y="148">login, /chat,</text>
+<text class="s" x="460" y="165">/documents</text>
+<rect class="b" x="630" y="100" width="160" height="80" rx="8"/>
+<text class="t" x="710" y="128">Redaction</text>
+<text class="s" x="710" y="148">removes secrets</text>
+<text class="s" x="710" y="165">and hidden text</text>
+<rect class="b" x="880" y="100" width="160" height="80" rx="8"/>
+<text class="t" x="960" y="128">Document search</text>
+<text class="s" x="960" y="148">Chroma, one</text>
+<text class="s" x="960" y="165">collection per user</text>
+<rect class="b" x="880" y="310" width="160" height="80" rx="8"/>
+<text class="t" x="960" y="338">Prompt builder</text>
+<text class="s" x="960" y="358">rules + excerpts</text>
+<text class="s" x="960" y="375">+ question</text>
+<rect class="b" x="380" y="310" width="160" height="80" rx="8"/>
+<text class="t" x="460" y="338">Output guard</text>
+<text class="s" x="460" y="358">blocks leaks</text>
+<text class="s" x="460" y="375">and phishing</text>
+<rect class="g" x="630" y="490" width="160" height="80" rx="8"/>
+<text class="t" x="710" y="526">AI model</text>
+<text class="s" x="710" y="548">Gemini (Google)</text>
+<path class="a" d="M180 122H374" marker-end="url(#h)"/>
+<text class="l" x="222" y="115" text-anchor="middle">question</text>
+<circle class="m" cx="300" cy="122" r="17"/><text class="n" x="300" y="127">A1</text>
+<path class="a" d="M180 162H374" marker-end="url(#h)"/>
+<text class="l" x="222" y="155" text-anchor="middle">file upload</text>
+<circle class="m" cx="300" cy="162" r="17"/><text class="n" x="300" y="167">A2</text>
+<path class="a" d="M540 140H624" marker-end="url(#h)"/>
+<path class="a" d="M790 140H874" marker-end="url(#h)"/>
+<path class="a" d="M960 180V304" marker-end="url(#h)"/>
+<text class="l" x="935" y="250" text-anchor="end">top 4 chunks</text>
+<circle class="m" cx="960" cy="245" r="17"/><text class="n" x="960" y="250">A3</text>
+<path class="a" d="M710 180V350H874" marker-end="url(#h)"/>
+<text class="l" x="722" y="342" text-anchor="start">cleaned question</text>
+<path class="a" d="M960 390V530H796" marker-end="url(#h)"/>
+<text class="l" x="985" y="475" text-anchor="start">prompt</text>
+<circle class="m" cx="960" cy="470" r="17"/><text class="n" x="960" y="475">A4</text>
+<path class="a" d="M630 530H460V396" marker-end="url(#h)"/>
+<text class="l" x="485" y="475" text-anchor="start">raw answer</text>
+<circle class="m" cx="460" cy="470" r="17"/><text class="n" x="460" y="475">A5</text>
+<path class="a" d="M380 350H186" marker-end="url(#h)"/>
+<text class="l" x="222" y="342" text-anchor="middle">checked</text>
+<circle class="m" cx="300" cy="350" r="17"/><text class="n" x="300" y="355">A6</text>
+<path class="a" d="M100 310V186" marker-end="url(#h)"/>
+<text class="h" x="20" y="622">Where an attacker can interfere</text>
+<circle class="m" cx="37" cy="655" r="17"/><text class="n" x="37" y="660">A1</text>
+<text class="l" x="64" y="660" text-anchor="start">Typed attack in a question</text>
+<circle class="m" cx="387" cy="655" r="17"/><text class="n" x="387" y="660">A2</text>
+<text class="l" x="414" y="660" text-anchor="start">Poisoned document upload</text>
+<circle class="m" cx="737" cy="655" r="17"/><text class="n" x="737" y="660">A3</text>
+<text class="l" x="764" y="660" text-anchor="start">Hidden orders in search results</text>
+<circle class="m" cx="37" cy="699" r="17"/><text class="n" x="37" y="704">A4</text>
+<text class="l" x="64" y="704" text-anchor="start">Data leaves our server</text>
+<circle class="m" cx="387" cy="699" r="17"/><text class="n" x="387" y="704">A5</text>
+<text class="l" x="414" y="704" text-anchor="start">Leaked or hijacked answer</text>
+<circle class="m" cx="737" cy="699" r="17"/><text class="n" x="737" y="704">A6</text>
+<text class="l" x="764" y="704" text-anchor="start">Harmful links and images</text>
+</svg>
